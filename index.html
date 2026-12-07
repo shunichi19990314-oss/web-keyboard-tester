@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Keyboard Tester — Rollover, Ghosting &amp; Latency</title>
+<meta name="description" content="Browser-based keyboard tester: check every key, measure key rollover, detect ghosting and input latency. No install, no native app.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>⌨️ Web Keyboard Tester</h1>
+  <p class="sub">Click the keyboard, then press keys on your physical keyboard.
+  Keys light up while held and stay marked once tested. No data leaves your browser.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Keyboard">
+    <div id="keyboard" class="keyboard" tabindex="0" aria-label="Virtual keyboard — focus here and type"></div>
+    <p class="hint">Tip: press several keys at once to test rollover. Focus the keyboard above first — some browsers need a click before key events arrive.</p>
+  </section>
+
+  <section class="stats" aria-label="Statistics">
+    <div class="stat"><span class="label">Keys tested</span><strong id="stat-tested">0 / 0</strong><span class="bar"><i id="bar-coverage" style="width:0%"></i></span></div>
+    <div class="stat"><span class="label">Total presses</span><strong id="stat-presses">0</strong></div>
+    <div class="stat"><span class="label">Max simultaneous</span><strong id="stat-max">0</strong></div>
+    <div class="stat"><span class="label">Rollover</span><strong id="stat-rollover">not tested yet</strong></div>
+    <div class="stat"><span class="label">Avg input latency</span><strong id="stat-latency">—</strong></div>
+    <div class="stat"><span class="label">Avg hold time</span><strong id="stat-hold">—</strong></div>
+    <div class="stat"><span class="label">Held now</span><strong id="stat-held">—</strong></div>
+    <div class="stat"><span class="label">Anomalies</span><strong id="stat-anomalies">0</strong></div>
+  </section>
+
+  <section class="panel" aria-label="Warnings">
+    <h2>Warnings</h2>
+    <ul id="warnings"><li class="ok">No issues detected yet.</li></ul>
+  </section>
+
+  <section class="panel" aria-label="Event log">
+    <h2>Event log <span class="count" id="log-count">0 events</span></h2>
+    <div class="actions">
+      <button id="btn-simulate" type="button">▶ Simulate 6-key rollover</button>
+      <button id="btn-export-json" type="button">Export JSON</button>
+      <button id="btn-export-csv" type="button">Export CSV</button>
+      <button id="btn-reset" type="button">Reset</button>
+    </div>
+    <ol id="log" class="log" reversed></ol>
+  </section>
+
+  <section class="panel" aria-label="About">
+    <h2>What it checks</h2>
+    <ul>
+      <li><strong>Key coverage</strong> — every standard key lights up once pressed, so dead keys are obvious.</li>
+      <li><strong>Rollover</strong> — the maximum number of keys held at once. 6+ is NKRO-class; cheap membrane keyboards often stop at 2–3.</li>
+      <li><strong>Ghosting</strong> — a keyup with no matching keydown, or many keys held in one matrix block, is flagged as a warning.</li>
+      <li><strong>Latency</strong> — the delay between the OS key event and the browser handler (<code>event.timeStamp</code> vs <code>performance.now()</code>).</li>
+    </ul>
+    <p class="note">Works in any modern desktop browser. Some keys (e.g. browser shortcuts, <kbd>Meta</kbd>) may be intercepted by the OS or browser and never reach the page — that is expected, not a keyboard fault.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/shunichi19990314-oss/web-keyboard-tester">web-keyboard-tester</a> — MIT License. Runs entirely in your browser.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
