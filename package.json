@@ -1,0 +1,1 @@
+{"description":"Browser-based keyboard tester: key rollover, ghosting detection, latency measurement and input recording.","license":"MIT","name":"web-keyboard-tester","scripts":{"test":"node --test tests/*.test.js"},"type":"module","version":"1.0.0"}
